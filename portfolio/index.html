@@ -93,10 +93,59 @@
                 <p class="label-2">Seeing with heart. Shooting with soul.</p>
             </div>
         </section>
-        <!-- <section id="portfolio" class="portfolio">...</section> -->
+        <section id="portfolio" class="portfolio">
+
+        </section>
         <!-- <section id="price" class="price">...</section> -->
         <!-- <section id="faq" class="faq">...</section> -->
         <!-- <section id="contacts" class="contacts">...</section> -->
     </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const burgerToggle = document.getElementById('burger-toggle');
+        const navigation = document.querySelector('.navigation');
+        const menuLinks = document.querySelectorAll('.label-header');
+        const body = document.body;
+
+        // Функция для закрытия меню
+        function closeMenu() {
+            burgerToggle.checked = false;
+            body.style.overflow = '';
+        }
+
+        // Обработчик клика по ссылкам меню
+        menuLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                closeMenu();
+            });
+        });
+
+        // Обработчик изменения состояния чекбокса
+        burgerToggle.addEventListener('change', function() {
+            if (this.checked) {
+                body.style.overflow = 'hidden';
+            } else {
+                body.style.overflow = '';
+            }
+        });
+
+        // Дополнительно: закрытие меню при клике вне области
+        document.addEventListener('click', function(e) {
+            if (burgerToggle.checked && 
+                !navigation.contains(e.target) && 
+                e.target !== burgerToggle && 
+                !document.querySelector('.burger-menu').contains(e.target)) {
+                closeMenu();
+            }
+        });
+
+        // Закрытие меню при нажатии Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && burgerToggle.checked) {
+                closeMenu();
+            }
+        });
+    });
+    </script>
 </body>
 </html>
