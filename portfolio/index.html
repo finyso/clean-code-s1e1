@@ -3,27 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
-    <link rel="icon" type="image/.jpg" href="images/hero-image.jpg">
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+    <title>Vera - Professional Photographer</title>
+    <link rel="icon" type="image/svg+xml" href="images/icon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header class="header">
         <div class="logo">
             <div class="icon">
-                <img class="vector" src="images/icon.jpg" alt="Portfolio">
+                <img class="vector" src="images/icon.svg" alt="Vera Photography Logo">
             </div>
         </div>
+        <input type="checkbox" id="burger-toggle" class="burger-toggle">
         <nav class="navigation">
             <ul class="item">
-                <li class="label">ABOUT ME</li>
-                <li class="label">PORTFOLIO</li>
-                <li class="label">PRICE</li>
-                <li class="label">FAQ</li>
-                <li class="label">CONTACTS</li>
+                <li><a href="#about" class="label-header">ABOUT ME</a></li>
+                <li><a href="#portfolio" class="label-header">PORTFOLIO</a></li>
+                <li><a href="#price" class="label-header">PRICE</a></li>
+                <li><a href="#faq" class="label-header">FAQ</a></li>
+                <li><a href="#contacts" class="label-header">CONTACTS</a></li>
             </ul>
         </nav>
-    </header>   
+        <label for="burger-toggle" class="burger-menu" aria-label="Toggle navigation menu">
+            <div class="burger-line"></div>
+            <div class="burger-line"></div>
+        </label>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="line-container">
+                <div class="label-hero">Best Photographer by MAX</div>
+                <div class="line"></div>
+                <div class="label-hero">2025</div>
+            </div>
+            <div class="hero-container">
+                <div class="hero-part1">
+                    <div class="hero-part1-1">
+                        <div class="statistic">
+                            <div class="statistic-1">
+                                <div class="plus">+</div>
+                                <div class="number-hero">
+                                    <div class="number">487</div>
+                                    <div class="word">Photo sessions</div>
+                                </div>
+                            </div>
+                            <div class="statistic-1">
+                                <div class="plus">+</div>
+                                <div class="number-hero">
+                                    <div class="number">356</div>
+                                    <div class="word">Satisfied clients</div>
+                                </div>
+                            </div>
+                        </div>
+                        <h1 class="hero-title">Professional photographer</h1>
+                        <p class="hero-description">Capture the Moment. Tell Your Story.</p>
+                    </div>
+                    <a href="#about" class="scrolldown">
+                        <span class="scroll-text">Scroll down</span>
+                        <div class="arrow-container">
+                            <div class="arrow-down"></div>
+                        </div>
+                    </a>
+                </div>
+                <div class="hero-part-2">
+                    <img src="images/1.png" alt="Photography work by Vera" class="image-hero-1">
+                </div>
+                <div class="hero-part-3">
+                    <img src="images/2.png" alt="Photography work by Vera" class="image-hero-2">
+                    <p class="text-3">Hi! I'm Vera, a photographer. For me, photography is more than just an image.</p>
+                </div>
+            </div>
+        </section>
+        <section id="about" class="about">
+            <div class="about-conteiner">
+                <img src="images/about-1.png" alt="photo" class="about-images">
+                <div class="text-conteiner">
+                    <h2 class="label-1">ABOUT ME</h2>
+                    <p class="label-2">Hi! I’m Vera, a photographer with 5 years of experience. For me, photography is more than just an image. It’s a way to feel the moment, capture the atmosphere, and freeze time. I work with people, stories, and emotions.</p>
+                </div>
+            </div>
+            <div class="about-conteiner">
+                <p class="label-2">I shoot all across Europe. I love natural light, genuine emotions, and beautiful details. Each shot is a small piece of art. My goal is to create timeless images that tell your unique story.</p>
+                <img src="images/about-2.png" alt="photo" class="about-images">
+            </div>
+            <div class="about-conteiner">
+                <img src="images/about-3.png" alt="photo" class="about-images" id="image3">
+                <p class="label-2">Seeing with heart. Shooting with soul.</p>
+            </div>
+        </section>
+        <!-- <section id="portfolio" class="portfolio">...</section> -->
+        <!-- <section id="price" class="price">...</section> -->
+        <!-- <section id="faq" class="faq">...</section> -->
+        <!-- <section id="contacts" class="contacts">...</section> -->
+    </main>
 </body>
 </html>
