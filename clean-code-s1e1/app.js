@@ -18,7 +18,7 @@ var completedTasksHolder=document.getElementById("completed-tasks");//completed-
 var createNewTaskElement=function(taskString){
 
     var listItem=document.createElement("li");
-    listItem.className="tasks-list-item";
+    listItem.className="todo__item";
 
     //input (checkbox)
     var checkBox=document.createElement("input");//checkbx
@@ -34,18 +34,19 @@ var createNewTaskElement=function(taskString){
     var deleteButtonImg=document.createElement("img");//delete button image
 
     label.innerText=taskString;
-    label.className='task-text';
+    label.className='todo__text';
 
     //Each elements, needs appending
     checkBox.type="checkbox";
     editInput.type="text";
-    editInput.className="task-input-field";
+    editInput.className="todo__input todo__field";
 
     editButton.innerText="Edit"; //innerText encodes special characters, HTML does not.
-    editButton.className="action-button edit-button";
+    editButton.className="todo__button todo__button--edit";
 
-    deleteButton.className="action-button delete-button";
+    deleteButton.className="todo__button todo__button--delete";
     deleteButtonImg.src='./remove.svg';
+    deleteButtonImg.alt='Delete task';
     deleteButton.appendChild(deleteButtonImg);
 
 
@@ -84,9 +85,9 @@ var editTask=function(){
     var listItem=this.parentNode;
 
     var editInput=listItem.querySelector('input[type=text]');
-    var label=listItem.querySelector(".task-text");
-    var editBtn=listItem.querySelector(".edit-button");
-    var containsClass=listItem.classList.contains("edit-mode");
+    var label=listItem.querySelector(".todo__text");
+    var editBtn=listItem.querySelector(".todo__button--edit");
+    var containsClass=listItem.classList.contains("todo__item--edit");
     //If class of the parent is .editmode
     if(containsClass){
 
@@ -100,7 +101,7 @@ var editTask=function(){
     }
 
     //toggle .editmode on the parent.
-    listItem.classList.toggle("edit-mode");
+    listItem.classList.toggle("todo__item--edit");
 };
 
 
@@ -157,8 +158,8 @@ var bindTaskEvents=function(taskListItem,checkBoxEventHandler){
     console.log("bind list item events");
 //select ListItems children
     var checkBox=taskListItem.querySelector("input[type=checkbox]");
-    var editButton=taskListItem.querySelector(".edit-button");
-    var deleteButton=taskListItem.querySelector(".delete-button");
+    var editButton=taskListItem.querySelector(".todo__button--edit");
+    var deleteButton=taskListItem.querySelector(".todo__button--delete");
 
 
     //Bind editTask to edit button.

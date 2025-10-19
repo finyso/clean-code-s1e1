@@ -1,66 +1,66 @@
 /* Basic Style */
-body {
+.body {
   background-color: #f8f8f8;
   color: #333;
   font-family: lato, sans-serif;
 }
 
-.header-image {
+.header {
   width: 500px;
   margin: 0 auto;
   display: block;
   text-align: right;
 }
 
-.header-image img {
+.header__image {
   width: 100%;
 }
 
-.header-image .more-info {
+.header__link {
   font-family: fantasy, cursive;
 }
 
 @media (max-width:768px) {
-  .header-image {
+  .header {
     text-align: center;
   }
 }
 
-.todo-app {
+.todo {
   display: block;
   width: 500px;
   margin: 0 auto 0;
 }
 
-.task-input-field {
+.todo__input {
   width: 56%;
   display: inline-block;
   flex-grow: 1;
 }
 
-.task-input-wrapper {
+.todo__input-wrapper {
   display: flex;
 }
 
-.tasks-list {
+.todo__list {
   margin: 0;
   padding: 0px;
 }
 
-.tasks-list-item {
+.todo__item {
   list-style: none;
 }
 
-.todo-app h3 {
+.todo__title {
   list-style: none;
 }
 
-.input-field,
-.action-button {
+.todo__field,
+.todo__button {
   outline: none;
 }
 
-.action-button {
+.todo__button {
   background: none;
   border: 0px;
   color: #888;
@@ -70,13 +70,13 @@ body {
   cursor: pointer;
 }
 
-.action-button:hover {
+.todo__button:hover {
   color: #3a3a3a;
 }
 
 /* Heading */
-.todo-app h3,
-.add-task-label {
+.todo__title,
+.todo__label {
   color: #333;
   font-weight: 700;
   font-size: 15px;
@@ -86,7 +86,7 @@ body {
   text-transform: uppercase;
 }
 
-.input-field[type="text"] {
+.todo__field[type="text"] {
   margin: 0;
   font-size: 18px;
   line-height: 18px;
@@ -99,12 +99,12 @@ body {
   color: #888;
 }
 
-.input-field[type="text"]:focus {
+.todo__field[type="text"]:focus {
   color: #333;
 }
 
 /* New Task */
-.add-task-label {
+.todo__label {
   display: block;
   margin: 0 0 20px;
 }
@@ -114,7 +114,7 @@ body {
 }
 
 /* Task list */
-.tasks-list-item {
+.todo__item {
   overflow: hidden;
   padding: 20px 0;
   border-bottom: 1px solid #eee;
@@ -123,52 +123,52 @@ body {
   align-items: center;
 }
 
-.tasks-list-item > * {
+.todo__item > * {
   vertical-align: middle;
 }
 
-.tasks-list-item > .input-field[type="checkbox"] {
+.todo__item > .todo__field[type="checkbox"] {
   margin: 0 10px;
 }
 
-.tasks-list-item > .task-text {
+.todo__item > .todo__text {
   padding-left: 10px;
   box-sizing: border-box;
   font-size: 18px;
   width: 226px;
 }
 
-.tasks-list-item > .input-field[type="text"] {
+.todo__item > .todo__field[type="text"] {
   width: 226px;
 }
 
-.delete-button img {
+.todo__button--delete img {
   height: 2em;
   transform: rotatez(45deg);
   transition: transform 200ms ease-in;
 }
 
-.delete-button img:hover {
+.todo__button--delete img:hover {
   transform: rotatez(0);
 }
 
 /* Completed */
-#completed-tasks .task-text {
+#completed-tasks .todo__text {
   text-decoration: line-through;
   color: #888;
 }
 
 /* Edit Task */
-.tasks-list-item .input-field[type=text] {
+.todo__item .todo__field[type=text] {
   display: none;
 }
 
-.tasks-list-item.edit-mode .input-field[type=text] {
+.todo__item--edit .todo__field[type=text] {
   display: inline-block;
   width: 224px;
 }
 
-.tasks-list-item.edit-mode .task-text {
+.todo__item--edit .todo__text {
   display: none;
 }
 
