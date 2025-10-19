@@ -43,21 +43,21 @@ body {
 }
 
 .tasks-list {
-  margin:0;
+  margin: 0;
   padding: 0px;
 }
 
 .tasks-list-item {
-  list-style:none;
+  list-style: none;
 }
 
 .todo-app h3 {
-  list-style:none;
+  list-style: none;
 }
 
 .input-field,
 .action-button {
-  outline:none;
+  outline: none;
 }
 
 .action-button {
@@ -160,14 +160,14 @@ body {
 
 /* Edit Task */
 .tasks-list-item .input-field[type=text] {
-  display:none
+  display: none
 }
 
 .tasks-list-item.edit-mode .input-field[type=text] {
-  display:inline-block;
-  width:224px
+  display: inline-block;
+  width: 224px
 }
 
 .tasks-list-item.edit-mode .task-text {
-  display:none;
+  display: none;
 }
