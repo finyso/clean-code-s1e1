@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <title>Todo App</title>
     <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700" 
@@ -8,13 +8,14 @@
           href="style.css">
   </head>
   <body>
-    <div class="header-image">
+    <header class="header-image">
       <img src="./eisenhower-matrix.jpg">
       <a class="more-info" 
          href="https://goal-life.com/page/method/matrix-eisenhower">Want more details?</a>
-    </div>
-    <div class="todo-app">
-      <p id="topsectionforaddingelementtolist">
+    </header>
+    <main class="todo-app">
+      <section class="add-task-section">
+        <h2 class="visually-hidden">Add New Task</h2>
         <label for="new-task" class="add-task-label">Add Item</label>
         <div class="task-input-wrapper">
           <input id="new-task" 
@@ -22,47 +23,51 @@
                  type="text">
           <button class="action-button">Add</button>
         </div>
-      </p>
-      <h3>Todo</h3>
-      <ul id="incompletetasks" class="tasks-list">
-        <li class="tasks-list-item">
-          <input type="checkbox" class="input-field">
-          <label class="task-text">Pay Bills</label>
-          <input type="text" 
-                 class="task-input-field input-field">
-          <button class="action-button edit-button">Edit</button>
-          <button class="action-button delete-button">
-            <img src="./remove.svg">
-          </button>
-        </li>
-        <li class="tasks-list-item edit-mode">
-          <input type="checkbox" class="input-field">
-          <label class="task-text">Go Shopping</label>
-          <input type="text" 
-                 value="Go Shopping" 
-                 class="task-input-field input-field">
-          <button class="action-button edit-button">Save</button>
-          <button class="action-button delete-button">
-            <img src="./remove.svg">
-          </button>
-        </li>
-      </ul>
-      <h3>Completed</h3>
-      <ul id="completed-tasks" class="tasks-list">
-        <li class="tasks-list-item">
-          <input type="checkbox" 
-                 checked
-                 class="input-field">
-          <label class="task-text">See the Doctor</label>
-          <input type="text" 
-                 class="task-input-field input-field">
-          <button class="action-button edit-button">Edit</button>
-          <button class="action-button delete-button">
-            <img src="./remove.svg">
-          </button>
-        </li>
-      </ul>
-    </div>
+      </section>
+      <section class="tasks-section">
+        <h3>Todo</h3>
+        <ul id="incompletetasks" class="tasks-list">
+          <li class="tasks-list-item">
+            <input type="checkbox" class="input-field">
+            <label class="task-text">Pay Bills</label>
+            <input type="text" 
+                   class="task-input-field input-field">
+            <button class="action-button edit-button">Edit</button>
+            <button class="action-button delete-button">
+              <img src="./remove.svg" alt="Delete">
+            </button>
+          </li>
+          <li class="tasks-list-item edit-mode">
+            <input type="checkbox" class="input-field">
+            <label class="task-text">Go Shopping</label>
+            <input type="text" 
+                   value="Go Shopping" 
+                   class="task-input-field input-field">
+            <button class="action-button edit-button">Save</button>
+            <button class="action-button delete-button">
+              <img src="./remove.svg" alt="Delete">
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section class="tasks-section">
+        <h3>Completed</h3>
+        <ul id="completed-tasks" class="tasks-list">
+          <li class="tasks-list-item">
+            <input type="checkbox" 
+                   checked
+                   class="input-field">
+            <label class="task-text">See the Doctor</label>
+            <input type="text" 
+                   class="task-input-field input-field">
+            <button class="action-button edit-button">Edit</button>
+            <button class="action-button delete-button">
+              <img src="./remove.svg" alt="Delete">
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
     <script src="app.js"></script>
   </body>
 </html>
