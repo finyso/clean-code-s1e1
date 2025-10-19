@@ -1,195 +1,195 @@
-//Document is the DOM can be accessed in the console with document.window.
-// Tree is from the top, html, body, p etc.
+//document is the dom can be accessed in the console with document.window.
+// tree is from the top, html, body, p etc.
 
-//Problem: User interaction does not provide the correct results.
-//Solution: Add interactivity so the user can manage daily tasks.
-//Break things down into smaller steps and take each step at a time.
-
-
-// Event handling, user interaction is what starts the code execution.
-
-var taskInput=document.getElementById("new-task");//Add a new task.
-var addButton=document.getElementsByTagName("button")[0];//first button
-var incompleteTaskHolder=document.getElementById("incompleteTasks");//ul of #incompleteTasks
-var completedTasksHolder=document.getElementById("completed-tasks");//completed-tasks
+//problem: user interaction does not provide the correct results.
+//solution: add interactivity so the user can manage daily tasks.
+//break things down into smaller steps and take each step at a time.
 
 
-//New task list item
-var createNewTaskElement=function(taskString){
+// event handling, user interaction is what starts the code execution.
 
-  var listItem=document.createElement("li");
+var taskinput=document.getelementbyid("new-task");//add a new task.
+var addbutton=document.getelementsbytagname("button")[0];//first button
+var incompletetaskholder=document.getelementbyid("incompletetasks");//ul of #incompletetasks
+var completedtasksholder=document.getelementbyid("completed-tasks");//completed-tasks
+
+
+//new task list item
+var createnewtaskelement=function(taskstring){
+
+  var listitem=document.createelement("li");
 
   //input (checkbox)
-  var checkBox=document.createElement("input");//checkbx
+  var checkbox=document.createelement("input");//checkbx
   //label
-  var label=document.createElement("label");//label
+  var label=document.createelement("label");//label
   //input (text)
-  var editInput=document.createElement("input");//text
+  var editinput=document.createelement("input");//text
   //button.edit
-  var editButton=document.createElement("button");//edit button
+  var editbutton=document.createelement("button");//edit button
 
   //button.delete
-  var deleteButton=document.createElement("button");//delete button
-  var deleteButtonImg=document.createElement("img");//delete button image
+  var deletebutton=document.createelement("button");//delete button
+  var deletebuttonimg=document.createelement("img");//delete button image
 
-  label.innerText=taskString;
-  label.className='task';
+  label.innertext=taskstring;
+  label.classname='task';
 
-  //Each elements, needs appending
-  checkBox.type="checkbox";
-  editInput.type="text";
-  editInput.className="task";
+  //each elements, needs appending
+  checkbox.type="checkbox";
+  editinput.type="text";
+  editinput.classname="task";
 
-  editButton.innerText="Edit"; //innerText encodes special characters, HTML does not.
-  editButton.className="edit";
+  editbutton.innertext="edit"; //innertext encodes special characters, html does not.
+  editbutton.classname="edit";
 
-  deleteButton.className="delete";
-  deleteButtonImg.src='./remove.svg';
-  deleteButton.appendChild(deleteButtonImg);
+  deletebutton.classname="delete";
+  deletebuttonimg.src='./remove.svg';
+  deletebutton.appendchild(deletebuttonimg);
 
 
   //and appending.
-  listItem.appendChild(checkBox);
-  listItem.appendChild(label);
-  listItem.appendChild(editInput);
-  listItem.appendChild(editButton);
-  listItem.appendChild(deleteButton);
-  return listItem;
+  listitem.appendchild(checkbox);
+  listitem.appendchild(label);
+  listitem.appendchild(editinput);
+  listitem.appendchild(editbutton);
+  listitem.appendchild(deletebutton);
+  return listitem;
 }
 
 
 
-var addTask=function(){
-  console.log("Add Task...");
-  //Create a new list item with the text from the #new-task:
-  if (!taskInput.value) return;
-  var listItem=createNewTaskElement(taskInput.value);
+var addtask=function(){
+  console.log("add task...");
+  //create a new list item with the text from the #new-task:
+  if (!taskinput.value) return;
+  var listitem=createnewtaskelement(taskinput.value);
 
-  //Append listItem to incompleteTaskHolder
-  incompleteTaskHolder.appendChild(listItem);
-  bindTaskEvents(listItem, taskCompleted);
+  //append listitem to incompletetaskholder
+  incompletetaskholder.appendchild(listitem);
+  bindtaskevents(listitem, taskcompleted);
 
-  taskInput.value="";
+  taskinput.value="";
 
 }
 
-//Edit an existing task.
+//edit an existing task.
 
-var editTask=function(){
-  console.log("Edit Task...");
-  console.log("Change 'edit' to 'save'");
+var edittask=function(){
+  console.log("edit task...");
+  console.log("change 'edit' to 'save'");
 
 
-  var listItem=this.parentNode;
+  var listitem=this.parentnode;
 
-  var editInput=listItem.querySelector('input[type=text]');
-  var label=listItem.querySelector("label");
-  var editBtn=listItem.querySelector(".edit");
-  var containsClass=listItem.classList.contains("editMode");
-  //If class of the parent is .editmode
-  if(containsClass){
+  var editinput=listitem.queryselector('input[type=text]');
+  var label=listitem.queryselector("label");
+  var editbtn=listitem.queryselector(".edit");
+  var containsclass=listitem.classlist.contains("editmode");
+  //if class of the parent is .editmode
+  if(containsclass){
 
     //switch to .editmode
     //label becomes the inputs value.
-    label.innerText=editInput.value;
-    editBtn.innerText="Edit";
+    label.innertext=editinput.value;
+    editbtn.innertext="edit";
   }else{
-    editInput.value=label.innerText;
-    editBtn.innerText="Save";
+    editinput.value=label.innertext;
+    editbtn.innertext="save";
   }
 
   //toggle .editmode on the parent.
-  listItem.classList.toggle("editMode");
+  listitem.classlist.toggle("editmode");
 };
 
 
-//Delete task.
-var deleteTask=function(){
-  console.log("Delete Task...");
+//delete task.
+var deletetask=function(){
+  console.log("delete task...");
 
-  var listItem=this.parentNode;
-  var ul=listItem.parentNode;
-  //Remove the parent list item from the ul.
-  ul.removeChild(listItem);
-
-}
-
-
-//Mark task completed
-var taskCompleted=function(){
-  console.log("Complete Task...");
-
-  //Append the task list item to the #completed-tasks
-  var listItem=this.parentNode;
-  completedTasksHolder.appendChild(listItem);
-  bindTaskEvents(listItem, taskIncomplete);
+  var listitem=this.parentnode;
+  var ul=listitem.parentnode;
+  //remove the parent list item from the ul.
+  ul.removechild(listitem);
 
 }
 
 
-var taskIncomplete=function(){
-  console.log("Incomplete Task...");
-//Mark task as incomplete.
-  //When the checkbox is unchecked
-  //Append the task list item to the #incompleteTasks.
-  var listItem=this.parentNode;
-  incompleteTaskHolder.appendChild(listItem);
-  bindTaskEvents(listItem,taskCompleted);
+//mark task completed
+var taskcompleted=function(){
+  console.log("complete task...");
+
+  //append the task list item to the #completed-tasks
+  var listitem=this.parentnode;
+  completedtasksholder.appendchild(listitem);
+  bindtaskevents(listitem, taskincomplete);
+
+}
+
+
+var taskincomplete=function(){
+  console.log("incomplete task...");
+//mark task as incomplete.
+  //when the checkbox is unchecked
+  //append the task list item to the #incompletetasks.
+  var listitem=this.parentnode;
+  incompletetaskholder.appendchild(listitem);
+  bindtaskevents(listitem,taskcompleted);
 }
 
 
 
-var ajaxRequest=function(){
-  console.log("AJAX Request");
+var ajaxrequest=function(){
+  console.log("ajax request");
 }
 
-//The glue to hold it all together.
+//the glue to hold it all together.
 
 
-//Set the click handler to the addTask function.
-addButton.onclick=addTask;
-addButton.addEventListener("click",addTask);
-addButton.addEventListener("click",ajaxRequest);
+//set the click handler to the addtask function.
+addbutton.onclick=addtask;
+addbutton.addeventlistener("click",addtask);
+addbutton.addeventlistener("click",ajaxrequest);
 
 
-var bindTaskEvents=function(taskListItem,checkBoxEventHandler){
+var bindtaskevents=function(tasklistitem,checkboxeventhandler){
   console.log("bind list item events");
-//select ListItems children
-  var checkBox=taskListItem.querySelector("input[type=checkbox]");
-  var editButton=taskListItem.querySelector("button.edit");
-  var deleteButton=taskListItem.querySelector("button.delete");
+//select listitems children
+  var checkbox=tasklistitem.queryselector("input[type=checkbox]");
+  var editbutton=tasklistitem.queryselector("button.edit");
+  var deletebutton=tasklistitem.queryselector("button.delete");
 
 
-  //Bind editTask to edit button.
-  editButton.onclick=editTask;
-  //Bind deleteTask to delete button.
-  deleteButton.onclick=deleteTask;
-  //Bind taskCompleted to checkBoxEventHandler.
-  checkBox.onchange=checkBoxEventHandler;
+  //bind edittask to edit button.
+  editbutton.onclick=edittask;
+  //bind deletetask to delete button.
+  deletebutton.onclick=deletetask;
+  //bind taskcompleted to checkboxeventhandler.
+  checkbox.onchange=checkboxeventhandler;
 }
 
-//cycle over incompleteTaskHolder ul list items
+//cycle over incompletetaskholder ul list items
 //for each list item
-for (var i=0; i<incompleteTaskHolder.children.length;i++){
+for (var i=0; i<incompletetaskholder.children.length;i++){
 
-  //bind events to list items chldren(tasksCompleted)
-  bindTaskEvents(incompleteTaskHolder.children[i],taskCompleted);
+  //bind events to list items chldren(taskscompleted)
+  bindtaskevents(incompletetaskholder.children[i],taskcompleted);
 }
 
 
 
 
-//cycle over completedTasksHolder ul list items
-for (var i=0; i<completedTasksHolder.children.length;i++){
-  //bind events to list items chldren(tasksIncompleted)
-  bindTaskEvents(completedTasksHolder.children[i],taskIncomplete);
+//cycle over completedtasksholder ul list items
+for (var i=0; i<completedtasksholder.children.length;i++){
+  //bind events to list items chldren(tasksincompleted)
+  bindtaskevents(completedtasksholder.children[i],taskincomplete);
 }
 
 
 
 
-// Issues with usability don't get seen until they are in front of a human tester.
+// issues with usability don't get seen until they are in front of a human tester.
 
 //prevent creation of empty tasks.
 
-//Change edit to save when you are in edit mode.
+//change edit to save when you are in edit mode.
