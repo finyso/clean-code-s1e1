@@ -46,11 +46,16 @@ body {
   padding: 0px;
 }
 
-.tasks-list-item, h3 {
+.tasks-list-item {
   list-style:none;
 }
 
-input,button{
+.todo-app h3 {
+  list-style:none;
+}
+
+.input-field,
+.action-button {
   outline:none;
 }
 
@@ -69,7 +74,7 @@ input,button{
 }
 
 /* Heading */
-h3,
+.todo-app h3,
 .add-task-label {
   color: #333;
   font-weight: 700;
@@ -80,7 +85,7 @@ h3,
   text-transform: uppercase;
 }
 
-input[type="text"] {
+.input-field[type="text"] {
   margin: 0;
   font-size: 18px;
   line-height: 18px;
@@ -93,7 +98,7 @@ input[type="text"] {
   color: #888;
 }
 
-input[type="text"]:focus {
+.input-field[type="text"]:focus {
   color: #333;
 }
 
@@ -103,7 +108,7 @@ input[type="text"]:focus {
   margin: 0 0 20px;
 }
 
-input#new-task {
+#new-task {
   width: 318px;
 }
 
@@ -122,7 +127,7 @@ input#new-task {
   vertical-align: middle;
 }
 
-.tasks-list-item > input[type="checkbox"] {
+.tasks-list-item > .input-field[type="checkbox"] {
   margin: 0 10px;
 }
 
@@ -133,7 +138,7 @@ input#new-task {
   width: 226px;
 }
 
-.tasks-list-item >    input[type="text"] {
+.tasks-list-item > .input-field[type="text"] {
   width: 226px
 }
 
@@ -154,11 +159,11 @@ input#new-task {
 }
 
 /* Edit Task */
-.tasks-list-item input[type=text] {
+.tasks-list-item .input-field[type=text] {
   display:none
 }
 
-.tasks-list-item.edit-mode input[type=text] {
+.tasks-list-item.edit-mode .input-field[type=text] {
   display:inline-block;
   width:224px
 }
