@@ -35,7 +35,7 @@ body {
 .task-input-field {
   width: 56%;
   display: inline-block;
-  flex-grow: 1
+  flex-grow: 1;
 }
 
 .task-input-wrapper {
@@ -139,7 +139,7 @@ body {
 }
 
 .tasks-list-item > .input-field[type="text"] {
-  width: 226px
+  width: 226px;
 }
 
 .delete-button img {
@@ -154,18 +154,18 @@ body {
 
 /* Completed */
 #completed-tasks .task-text {
-  text-decoration: line-through
+  text-decoration: line-through;
   color: #888;
 }
 
 /* Edit Task */
 .tasks-list-item .input-field[type=text] {
-  display: none
+  display: none;
 }
 
 .tasks-list-item.edit-mode .input-field[type=text] {
   display: inline-block;
-  width: 224px
+  width: 224px;
 }
 
 .tasks-list-item.edit-mode .task-text {
