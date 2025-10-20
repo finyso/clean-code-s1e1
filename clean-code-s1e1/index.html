@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Todo App</title>
+    <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700" 
+          rel="stylesheet">
+    <link rel="stylesheet" 
+          href="style.css">
+  </head>
+  <body class="body">
+    <header class="header">
+      <img src="./eisenhower-matrix.jpg" alt="Eisenhower Matrix Diagram for task prioritization" class="header__image">
+      <a class="header__link" 
+         href="https://goal-life.com/page/method/matrix-eisenhower">Want more details?</a>
+    </header>
+    <main class="todo">
+      <section class="todo__section">
+        <h2 class="visually-hidden">Add New Task</h2>
+        <label for="new-task" class="todo__label">Add Item</label>
+        <div class="todo__input-wrapper">
+          <input id="new-task" 
+                 class="todo__input todo__field" 
+                 type="text">
+          <button class="todo__button">Add</button>
+        </div>
+      </section>
+      <section class="todo__section">
+        <h3 class="todo__title">Todo</h3>
+        <ul id="incompletetasks" class="todo__list">
+          <li class="todo__item">
+            <input type="checkbox" class="todo__field">
+            <label class="todo__text">Pay Bills</label>
+            <input type="text" 
+                   class="todo__input todo__field">
+            <button class="todo__button todo__button--edit">Edit</button>
+            <button class="todo__button todo__button--delete">
+              <img src="./remove.svg" alt="Delete task">
+            </button>
+          </li>
+          <li class="todo__item todo__item--edit">
+            <input type="checkbox" class="todo__field">
+            <label class="todo__text">Go Shopping</label>
+            <input type="text" 
+                   value="Go Shopping" 
+                   class="todo__input todo__field">
+            <button class="todo__button todo__button--edit">Save</button>
+            <button class="todo__button todo__button--delete">
+              <img src="./remove.svg" alt="Delete task">
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section class="todo__section">
+        <h3 class="todo__title">Completed</h3>
+        <ul id="completed-tasks" class="todo__list">
+          <li class="todo__item">
+            <input type="checkbox" 
+                   checked
+                   class="todo__field">
+            <label class="todo__text">See the Doctor</label>
+            <input type="text" 
+                   class="todo__input todo__field">
+            <button class="todo__button todo__button--edit">Edit</button>
+            <button class="todo__button todo__button--delete">
+              <img src="./remove.svg" alt="Delete task">
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
